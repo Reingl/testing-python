@@ -17,7 +17,7 @@ else:
 
 choice = input("any spendings? (y/n): ").lower()
 
-if choice in ["yes", "y", "ye", "yeah", "yup"]:
+if choice in ["yes", "y", "ye", "yeah", "yup","yuh"]:
     print("Proceeding with the operation...")
 else:
     print("Exiting program")
@@ -38,7 +38,7 @@ else:
 
 choice = input("any earnings man? (Y/N)")
 
-if choice in ["yes", "y", "ye", "yeah", "yup"]:
+if choice in ["yes", "y", "ye", "yeah", "yup","yuh"]:
     print("Proceeding with the operation...")
 else:
     print("Exiting program")
