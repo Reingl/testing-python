@@ -1,9 +1,9 @@
 import time
 
-print("you have 500 bucks and the IRS just took 50 bucks")
+print("you have 500 bucks and the IRS just took half yo bucks")
 
 money = 500
-taxes = 50
+taxes = (500 / 2)
 
 
 remaining = money - taxes
