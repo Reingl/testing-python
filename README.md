@@ -1,92 +1,95 @@
-# Rei's RPG Bedrock Server (Endstone 0.11 + Bedrock 1.26)
+# ✦ Welcome to Rei's Server! ✦
+**Minecraft Bedrock Survival RPG • Ranked 1v1 PvP Duels • Seasonal Worlds • Custom Bosses**
 
-A lightweight, one-handed-friendly Minecraft Bedrock RPG server built on **Endstone** (`Python 3.14`), **UMoney**, **UShop**, **More Bosses v2.1**, **EasyRpgHub v7.3.1**, and **BalanceNametag v1.4.1**.
-
----
-
-## 1. Interactive Pre-Launch Control Center (`./start_rpg.sh`)
-Run `./start_rpg.sh` inside `/opt/endstone_server` to open the live pre-launch dashboard before booting:
-
-* **[1 / Enter] Launch RPG Server Now:** Starts the server with active season settings and auto-rerolls if a season timer expires.
-* **[2] Season & World Manager:**
-  * Reroll Next Season (`Season N+1` with a new all-biomes seed)
-  * Set a Custom World Seed for the active season
-  * Add `+30 Days` to the current season
-  * Trigger a `6-Day Finale Countdown` to test the 7-day end-of-season alert
-  * Reset cleanly back to `Season 1` (preserves all player gear, money, clans, friends & upgrades)
-* **[3] Gameplay & Performance Settings:** Cycle Difficulty (`Easy` / `Normal` / `Hard`), cycle View Distance (`6` / `8` / `10` / `12` chunks), change Max Players, or toggle Texture Pack Required / Whitelist.
-* **[4] Server Title & Rainbow Color Stylizer:** Customize your multiplayer server title with **Rainbow**, **Bold Rainbow**, **Gold**, **Aqua**, **Crimson**, **Emerald**, **Royal Purple**, or **Plain White**.
-* **[5] Players, Clans & Owner Controls:** Inspect saved player vaults & clans, toggle `[👑Owner]` Rainbow mode ON/OFF, or edit any player's `UMoney` balance before launch.
-* **[6] Stack New Add-ons:** Automatically merges `.mcaddon` / `.mcpack` files from `/home/reifr/Desktop/mcasson/` via `python stack_all.py`.
-* **[7] Create Full Backup:** Saves a timestamped `.tar.gz` archive of `worlds/`, `plugins/`, `season_state.json`, and `permissions.json` into `backups/`.
-* **[8] View Last Crash Reports:** Lists recent server crash logs.
+Welcome to **Rei's Server**! Everything runs natively server-side with **zero external client downloads required**—just join on Minecraft Bedrock and jump straight into Survival RPG progression, custom boss raids, dynamic trading, clans, or competitive 1v1 PvP duels.
 
 ---
 
-## 2. Multi-Month Seasons & Cross-Season Carryover
-* **Randomized Season Lengths (3, 5, or 7 Months):** Every season (`season-1`, `season-2`, etc.) randomly selects a **3, 5, or 7-month** duration and picks a verified **all-biomes Bedrock seed** (Plains, Jungle, Snowy Peaks, Desert, Swamp, Badlands, Forest, and Ocean near spawn).
-* **Live 7-Day End-of-Season Countdown:**
-  * Displays remaining days and hours in the Compass Hub header.
-  * During the final **7 days**, displays a live countdown above your hotbar (`! SEASON X ENDS IN Xd Xh Xm Xs`) before archiving the old world (`worlds_archive/`) and generating the next season.
-* **100% Gear & Progress Preservation:** Across every season reset and server restart, all players keep their **36-slot inventory, equipped armor, XP levels, UMoney balance, RPG upgrades, friends list, and clan**.
+## 🧭 1. The 3-Mode Hub System
+Every time you join, you spawn inside the **Celestial Sky Basilica** (`Sky Lobby`) in Adventure Mode with full fall and damage immunity. Your hotbar automatically equips a mode-specific item—**use/right-click/tap with it anytime** to open your menu:
+
+| Mode | Active Item | What You Can Do |
+| :--- | :--- | :--- |
+| **Sky Lobby (Basilica)** | **Nether Star** | Deploy to Survival, enter the PvP Arena Hub, spectate live duels, open your Mailbox & Dev Changelogs, equip Legacy Titles, or toggle Leaderboard Privacy. |
+| **Survival RPG World** | **Compass** | Open the full **RPG Hub Menu** (Stat Upgrades, Dynamic Shop, Clans, Friends, Homes, Waypoints, Bounties, Mailbox, Privacy, and `/lobby` return). |
+| **PvP Arena Hub** | **Clock** | Join the random 1v1 queue, challenge a specific player, customize your Diamond Loadout & enchants, spectate active duels, or return to the Sky Lobby. |
+
+> **100% Cloud-Vault Protection:** Entering the Sky Lobby or PvP Arena Hub automatically saves your Survival inventory, armor, and RPG stats into a secure vault—and restores everything cleanly the moment you return to Survival.
 
 ---
 
-## 3. Clean Split HUD & Sidebar RPG Locator
-* **Bottom Hotbar (Steady & Centered):** Displays your live `` balance (plus your `[Shield: 30s]` countdown when spawn-protected) without flashing or clashing with held item names.
-* **Right-Side RPG Locator (`DisplaySlot.SIDE_BAR`):**
-  * Shows your current cardinal facing direction (`N`, `NE`, `E`, `SE`, `S`, `SW`, `W`, `NW`) and live distances + directional arrows (`⬆ ↗ ➡ ↘ ⬇ ↙ ⬅ ↖`) to:
-    * `$Shop` — Server `Shop_Merchant`
-    * `+Home` — Personal Home waypoint
-    * `XDeath` — Last death coordinates
-    * `!Boss` — Active **More Bosses v2.1** biome bosses nearby
-    * `^Rally` — Shared Clan Rally Point
-    * `*Waypoint` — Custom pinned boss, structure, or map spot
-    * `@Friend` — Online friends/clanmates (optional toggle; respects stealth privacy)
+## ⚔️ 2. Ranked 1v1 PvP Duels & Elo Ladder
+Step through the **Crimson Shrine** in the Sky Lobby (or use your **Nether Star**) to enter the **PvP Arena Hub**:
+* **Fair-Play Equalized Combat:** All Survival RPG buffs and extra hearts are stripped in PvP—both fighters battle at **20 HP (10 Hearts)** with slightly boosted natural regeneration.
+* **Customizable PvP Loadouts:** Tap the **`DUEL_LOADOUT`** NPC or use your **PvP Clock** to toggle your combat and mobility gear before queuing:
+  * **Diamond Armor** (`Protection IV`) & **Diamond Sword** (`Sharpness IV` / optional `Fire Aspect II`)
+  * **Diamond Axe** (breaks enemy shields) + **Offhand Shield**
+  * **16x Wind Charges** (aerial launches, wall-jumps & combo mobility)
+  * **4x Ender Pearls**, **6x Golden Apples**, **Power IV Bow + 32 Arrows**, **Water Bucket**, and **4x Cobwebs**
+* **2-Map Voting & Live Sky-Box Spectating:** Both fighters vote between **Obsidian Colosseum** and **Sky Quartz Temple** (10-second vote). Anyone in the lobby can spectate active duels from above!
+* **PvP Elo Ranks & Match Rewards:** Everyone starts each season at **1,000 Elo (`[Silver]`)**. Winning a 1v1 duel awards **`+25 Elo`** and **`$2,500` cash** (losing deducts `-15 Elo`):
+  * **`0 – 899 Elo`:** `[Bronze]`
+  * **`900 – 1,199 Elo`:** `[Silver]`
+  * **`1,200 – 1,499 Elo`:** `[Gold]`
+  * **`1,500 – 1,799 Elo`:** `[Diamond]`
+  * **`1,800+ Elo`:** `[Champion]`
 
 ---
 
-## 4. One-Handed Compass Menu (`RPG Hub`)
-Right-click / tap with a **Compass** (given automatically on join and respawn):
-
-1. **Locator Bar & Map Pins:**
-   * Pin an active biome boss to your Sidebar Locator
-   * Locate & pin the nearest structure (`$250` — Ancient City, Trial Chambers, Stronghold, Nether Fortress, Bastion, Pillager Outpost, Village, Ocean Monument, End City)
-   * Drop a custom map waypoint pin at your current location
-   * Set a shared Clan Rally Pin for all clanmates
-   * Toggle friend icons on your Sidebar Locator (`ON / OFF`) or toggle the entire Sidebar Locator (`ON / OFF`)
-2. **Friends, Clans & Privacy:**
-   * **One-Tap Friend Teleports:** Every online friend appears as a direct **`TP to <Friend>`** or **`Bring <Friend> Here`** button (with `Accept / Deny` confirmation popups).
-   * **Custom Clans (`$100,000` to Found):** Create a clan with any **2–16 character name** and **8 custom tag colors** (`Aqua`, `Gold`, `Red`, `Green`, `Light Purple`, `Blue`, `Yellow`, `White`), shared **Clan Base**, **Clan Bank**, **Clan Friendly-Fire Toggle**, and popup invites.
-   * **Privacy, PvP & Stealth Settings:**
-     * **PvP Combat Mode (`ON` / `OFF Peaceful`):** Opt out of PvP combat completely (30s anti-combat-log cooldown).
-     * **Hide Me on Locator Bar (`ON Stealth` / `OFF Visible`):** Hide yourself from everyone else's Sidebar Locator.
-     * **Overhead Role/Clan/Bal (`Always Show` / `When Looked At` / `Always Hidden`):** Control when others see your stacked overhead tag (`[👑Owner]` -> `Name` -> `[Clan]` -> ` Balance`).
-     * **Bottom Balance HUD (`ON / OFF`)**, **TP Requests (`Everyone` / `Friends & Clan` / `Off`)**, and **Friend/Clan Invites (`ON / OFF`)**.
-3. **TP to Home Shop NPC & Open Buy/Sell Shop (`/us`):** Instant teleport or direct shop access.
-4. **RPG Stat Upgrades (6 Stats, Up to Lv. 5 Each):**
-   * **+2 Max Hearts** (`$2,000` / lv — up to +10 extra hearts)
-   * **+Attack Power (Strength)** (`$3,500` / lv — up to Lv. 5)
-   * **+Armor Toughness (Resistance)** (`$4,000` / lv — up to Lv. 5)
-   * **+Swiftness Speed** (`$2,500` / lv — up to Lv. 5)
-   * **+Mining Haste** (`$2,500` / lv — up to Lv. 5)
-   * **+Regen Aura** (`$4,500` / lv — up to Lv. 5)
-5. **Mystery Loot Crates:** Roll **Adventurer Crates (`$2,000`)** or **Mythic Boss Crates (`$10,000`)** for Diamonds, Netherite, Totems, Enchanted Golden Apples, Boss Summoners, or `$25,000` cash jackpots.
-6. **Bounties & Leaderboard:** View top monster/boss slayers and place `$2,500` or `$10,000` bounties on players.
-7. **Claim Daily Reward:** Collect `$1,500` + `3 XP Levels` every 24 hours (`+$250/day` streak bonus up to 7 days).
-8. **Emergency Heal & Food (`$750`):** Instant full health, `Regeneration II`, and full saturation.
-9. **TP to Last Death (`$500`):** Teleport straight back to your death coordinates to recover items before the 30s drop despawn timer expires.
-10. **Buy +5 XP (`$1,000`) & Personal Home (`TP to My Home` / `Set My Home Here`).**
+## 🏆 3. Permanent Legacy Titles & Widescreen Server Events
+* **Permanent Titles Wardrobe:** Unlock season-stamped collectible badges that **stay with you forever across all future seasons** and display right on your overhead nametag:
+  * **`[S1 Gold]`** (`1,200+ Elo`), **`[S1 Diamond]`** (`1,500+ Elo`), **`[S1 Champion]`** (`1,800+ Elo`)
+  * **`[S1 Dragon Slayer]`** (Defeat the Ender Dragon in Survival)
+  * **`[Prestige 1+]`** (Choose a Fresh Start after beating a season)
+* **Server-Wide Widescreen Announcements:** Every player online sees a dramatic full-screen banner whenever:
+  * A player ascends to **Champion Rank (`1,800+ Elo`)** (`✦ NEW CHAMPION! ✦`)
+  * Two **Top-5 PvP Leaderboard** players face off in a 1v1 Duel (`⚔ RANKED CLASH! ⚔`)
+  * A player slays the **Ender Dragon** (`✦ THE DRAGON SLAYER ✦`)
 
 ---
 
-## 5. Survival Protection, Dynamic Market & Admin Commands
-* **30-Second Post-Respawn Immortality Shield:** Newly respawned players receive **30 seconds of full damage immunity** (`[Shield: 30s]`) so they can recover safely and fight mobs while being blocked from attacking other players until the shield expires.
-* **Hardcore Drop & Death Rules:** `keepinventory` is **OFF**, dropped ground items despawn after **30 seconds**, and dying deducts **10%** of your `UMoney` balance (awarded to your killer + any active bounty in PvP).
-* **Live Dynamic Market & Boss Bounties:**
-  * Shop prices shift automatically every Minecraft day and during random flash events, with **4 random items** discounted by **50% OFF**.
-  * Killing hostile mobs awards **`$100`**; defeating any **More Bosses v2.1** boss awards **`$2,500`**.
-* **Owner / Admin Commands (Console & In-Game Chat):**
-  * `/announce <message>` (aliases: `/announcement`, `/alert`, `/speaker`, `/a`, `/s`) — Broadcasts a server-wide gold announcement.
-  * `/discount <percent> <minutes> [message]` — Triggers a live shop-wide discount immediately.
-  * `/hike <percent> <minutes> [message]` — Triggers a live shop-wide price hike immediately.
+## 🌍 4. Survival RPG World, Bosses & 360° Locator
+Deploy from the **Emerald Shrine** in the Sky Lobby into a fresh **All-Biomes Survival World**:
+* **Permanent Seasonal RPG Upgrades:** Spend your `UMoney` in the **RPG Compass** to upgrade **Max Health** (up to **20 Hearts / 40 HP**), **Strength**, **Resistance**, **Speed**, **Haste**, and **Regeneration** (Lv. 1 – Lv. 5).
+* **360° Live Sidebar RPG Locator:** While in Survival, your right-hand sidebar displays your facing direction (`N / NE / E...`) and live directional arrows + meter distances to:
+  * **`$Shop`** (Server Market NPC) & **`+Home`** (Your saved home)
+  * **`XDeath`** (Your last death location)
+  * **`!Boss`** (Nearby world bosses)
+  * **`^Rally`** (Your Clan's rally beacon), **`@Friend`**, and **`*Custom Pin`**
+* **30-Second Post-Respawn Shield:** Dying in Survival grants **30 seconds of Spawn Shield** (`[Shield: 30s]`) protecting you from mobs and PvP while you recover your gear.
+* **More Bosses v2.1 Add-On:** Hunt colossal custom bosses across the world—including the **Slime King**, **Stone Golem**, **Vine King**, **Yeti**, **Twisted Warden**, **Ender King**, **Skeleton King**, **Blaze King**, and **Nautilus**—for rare loot and big cash payouts!
+
+---
+
+## 💰 5. Dynamic Economy, Daily Rewards & Bounties
+* **Dynamic Market (`UShop`):** Buy and sell prices shift dynamically based on live market events (*Flash Sales*, *Seller's Booms*, *Inflation Spikes*, and *4 Featured 50% OFF items*).
+* **Daily Login Bonus:** Claim **`$500` free every 24 hours** from your RPG Compass.
+* **Player Bounties:** Place a cash bounty on any rival player—whoever defeats them in Survival claims the full reward!
+* **Death Stakes:** Dying in Survival drops **10% of your pocket balance**—invest your cash into RPG upgrades or your Clan Bank!
+
+---
+
+## 🛡️ 6. Clans, Mailbox & Privacy Controls
+* **Clans & Diplomacy:** Create a Clan with a custom colored tag above your head, share a **Clan Bank**, set a **Clan Rally Point**, and form **Alliances** or declare **Rivalries**.
+* **Daily Mail & Dev Changelogs:** Open your **Mailbox** from the Sky Lobby Nether Star or Survival Compass to read official server patch notes and send direct mail to online or offline players. *(Messages auto-delete 24 hours after reading, or after 7 days.)*
+* **Full Privacy & Anonymous Glitch Mode:**
+  * **Hide Worth on Leaderboards:** Stay in your real rank slot on the Economy & PvP Leaderboards while scrambling your name and balance/Elo into **`AnonPlayer` glitch text**!
+  * **Hide Balance HUD**, **Hide from Radar**, **Block Random TP Requests**, **Block Clan/Friend Invites**, **Toggle Survival PvP ON/OFF**, and customize your **Nametag visibility**.
+
+---
+
+## 🔄 7. Seasonal Worlds & End-Game Prestige Choice
+Each Season launches on a brand-new All-Biomes world seed with its own signature colored Season theme:
+* **What Resets Every Season:** The Survival Overworld/Nether/End terrain, saved `/home` locations, Shop NPC coordinates, **all RPG Stat Upgrades** (back to Lv. 0), and the **PvP Elo & Duel Wins Leaderboard** (everyone resets to `1,000 Elo [Silver]`).
+* **End-Game Prestige Choice (Beat the Ender Dragon):** Players who defeat the **Ender Dragon** unlock the **New Season Prestige Prompt** when the next season begins—letting you choose between:
+  1. **Keep Inventory, Armor & UMoney** *(only RPG Stats & PvP Rank reset)*, OR
+  2. **Fresh Start Over** *(wipes old gear & balance for a pure fresh run + earns a permanent **`[Prestige]`** title & **`$25,000` Starter Bonus**!)*.
+* **What Always Persists:** Unlocked Legacy Titles, Clans, Friends, Custom PvP Loadout Settings, Mailbox, and Privacy Preferences.
+
+---
+
+## 💬 Quick Player Commands
+* **`/lobby`** *(or `/hub`, `/spawn`)* — Return to the Celestial Sky Basilica Lobby from anywhere (outside active duels).
+* **`/us`** — Open the Server Shop (Survival World only).
+
+*See you in the Sky Basilica—climb the ladder, slay the bosses, and claim your legacy!*
