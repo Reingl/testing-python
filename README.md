@@ -1,95 +1,92 @@
 # Rei's RPG Bedrock Server (Endstone 0.11 + Bedrock 1.26)
 
-A lightweight, one-handed-friendly Minecraft Bedrock RPG server built on **Endstone** (`Python 3.14`), **UMoney**, **UShop**, **More Bosses v2.1**, **EasyRpgHub v4.7.0**, and **BalanceNametag v1.4.0**.
+A lightweight, one-handed-friendly Minecraft Bedrock RPG server built on **Endstone** (`Python 3.14`), **UMoney**, **UShop**, **More Bosses v2.1**, **EasyRpgHub v7.3.1**, and **BalanceNametag v1.4.1**.
 
 ---
 
-## 1. Quick Start & Server Scripts
-* **Start the Server:**
-  ```bash
-  ./start_rpg.sh
-  ```
-* **Force a New Season / Reroll World Seed:**
-  * **In-Game (One-Tap):** Open your **Compass** -> `[Admin] Control Panel` -> `Reroll New All-Biomes World`
-  * **From Terminal:** `touch reroll.flag && ./start_rpg.sh`
-* **Reset Back to Season 1:**
-  ```bash
-  rm -rf bedrock_server/worlds/* bedrock_server/season_state.json && ./start_rpg.sh
-  ```
-* **Add New Bedrock `.mcaddon` / `.mcpack` Files:**
-  * Drop them into `/home/reifr/Desktop/mcasson/` and run `python stack_all.py` before launching `./start_rpg.sh`.
+## 1. Interactive Pre-Launch Control Center (`./start_rpg.sh`)
+Run `./start_rpg.sh` inside `/opt/endstone_server` to open the live pre-launch dashboard before booting:
+
+* **[1 / Enter] Launch RPG Server Now:** Starts the server with active season settings and auto-rerolls if a season timer expires.
+* **[2] Season & World Manager:**
+  * Reroll Next Season (`Season N+1` with a new all-biomes seed)
+  * Set a Custom World Seed for the active season
+  * Add `+30 Days` to the current season
+  * Trigger a `6-Day Finale Countdown` to test the 7-day end-of-season alert
+  * Reset cleanly back to `Season 1` (preserves all player gear, money, clans, friends & upgrades)
+* **[3] Gameplay & Performance Settings:** Cycle Difficulty (`Easy` / `Normal` / `Hard`), cycle View Distance (`6` / `8` / `10` / `12` chunks), change Max Players, or toggle Texture Pack Required / Whitelist.
+* **[4] Server Title & Rainbow Color Stylizer:** Customize your multiplayer server title with **Rainbow**, **Bold Rainbow**, **Gold**, **Aqua**, **Crimson**, **Emerald**, **Royal Purple**, or **Plain White**.
+* **[5] Players, Clans & Owner Controls:** Inspect saved player vaults & clans, toggle `[👑Owner]` Rainbow mode ON/OFF, or edit any player's `UMoney` balance before launch.
+* **[6] Stack New Add-ons:** Automatically merges `.mcaddon` / `.mcpack` files from `/home/reifr/Desktop/mcasson/` via `python stack_all.py`.
+* **[7] Create Full Backup:** Saves a timestamped `.tar.gz` archive of `worlds/`, `plugins/`, `season_state.json`, and `permissions.json` into `backups/`.
+* **[8] View Last Crash Reports:** Lists recent server crash logs.
 
 ---
 
-## 2. Multi-Month Seasons & Gear Preservation
-* **Randomized Season Cycles (3, 5, or 7 Months):**
-  * Every season (`season-1`, `season-2`, etc.) randomly selects a **3, 5, or 7-month** duration and picks a verified **all-biomes Bedrock seed** (Plains, Jungle, Snowy Peaks, Desert, Swamp, Badlands, Forest, and Ocean near spawn).
-* **7-Day Live End-of-Season Countdown:**
-  * **Compass Header:** Always displays the remaining days and hours for the active season.
-  * **Final 7 Days:** Displays a live hotbar countdown (`⚠ SEASON X ENDS IN Xd Xh Xm Xs`) and periodic title alerts, ending with a 60-second live countdown before archiving the old world (`worlds_archive/`) and generating the next season.
-* **100% Cross-Season Carryover:**
-  * Whenever a new season generates, every player keeps their **full inventory (36 slots), equipped armor, XP levels, UMoney balance, RPG stat upgrades, friends list, and clan**.
+## 2. Multi-Month Seasons & Cross-Season Carryover
+* **Randomized Season Lengths (3, 5, or 7 Months):** Every season (`season-1`, `season-2`, etc.) randomly selects a **3, 5, or 7-month** duration and picks a verified **all-biomes Bedrock seed** (Plains, Jungle, Snowy Peaks, Desert, Swamp, Badlands, Forest, and Ocean near spawn).
+* **Live 7-Day End-of-Season Countdown:**
+  * Displays remaining days and hours in the Compass Hub header.
+  * During the final **7 days**, displays a live countdown above your hotbar (`! SEASON X ENDS IN Xd Xh Xm Xs`) before archiving the old world (`worlds_archive/`) and generating the next season.
+* **100% Gear & Progress Preservation:** Across every season reset and server restart, all players keep their **36-slot inventory, equipped armor, XP levels, UMoney balance, RPG upgrades, friends list, and clan**.
 
 ---
 
-## 3. One-Handed Compass Menu (`RPG Server Hub`)
-Right-click / tap with a **Compass** (given automatically on join and respawn; 1-second anti-duplicate cooldown):
-
-1. **TP to Home Shop NPC:** Instantly teleports you to the server's `Shop_Merchant` NPC.
-2. **Open Buy/Sell Shop (`/us`):** Opens the full categorized shop (also opens by tapping `Shop_Merchant`).
-3. **RPG Stat Upgrades:** Spend `UMoney` on permanent character stats:
-   * **+2 Max Hearts** (up to Lv. 5 — +10 extra hearts total)
-   * **+Attack Damage (Strength)** (up to Lv. 3)
-   * **+Armor Toughness (Resistance)** (up to Lv. 3)
-   * **+Move Speed** (up to Lv. 3)
-4. **Friends & Clans (TP):** Manage friends, teleport requests, custom clans, and privacy settings.
-5. **Claim Daily Reward:** Collect **`$1,500` + `3 XP Levels`** every 24 hours (scales up by `+$250/day` up to a 7-day streak).
-6. **TP to Last Death (`$500`):** Teleports you straight back to your last death coordinates so you can recover your dropped loot before the 30-second despawn timer expires.
-7. **Buy +5 XP (`$1,000`):** Instant XP levels for enchanting and anvils.
-8. **TP to My Home / Set My Home Here:** Personal home waypoint.
+## 3. Clean Split HUD & Sidebar RPG Locator
+* **Bottom Hotbar (Steady & Centered):** Displays your live `` balance (plus your `[Shield: 30s]` countdown when spawn-protected) without flashing or clashing with held item names.
+* **Right-Side RPG Locator (`DisplaySlot.SIDE_BAR`):**
+  * Shows your current cardinal facing direction (`N`, `NE`, `E`, `SE`, `S`, `SW`, `W`, `NW`) and live distances + directional arrows (`⬆ ↗ ➡ ↘ ⬇ ↙ ⬅ ↖`) to:
+    * `$Shop` — Server `Shop_Merchant`
+    * `+Home` — Personal Home waypoint
+    * `XDeath` — Last death coordinates
+    * `!Boss` — Active **More Bosses v2.1** biome bosses nearby
+    * `^Rally` — Shared Clan Rally Point
+    * `*Waypoint` — Custom pinned boss, structure, or map spot
+    * `@Friend` — Online friends/clanmates (optional toggle; respects stealth privacy)
 
 ---
 
-## 4. Dynamic Economy, Boss Bounties & Admin Market Commands
-* **Live Dynamic Market (`UShop` + `EasyRpgHub`):**
-  * Every in-game Minecraft day (`20` real minutes) and at random intervals, shop buy and sell prices dynamically shift (`Flash Sale -35%`, `Merchant Boom +40% Sell`, `Trader Surplus`, `Price Hike +30%`, `Inflation Spike +45%`), and **4 random items** are discounted by **50% OFF** as Featured Deals.
-* **Owner / OP Market Broadcast Commands (Subtle Chat + Actionbar Alerts):**
-  * `/discount <percent> <minutes> [optional message]` — Example: `/discount 25 15 Weekend Sale!`
-  * `/hike <percent> <minutes> [optional message]` — Example: `/hike 30 10 Supply Shortage!`
-* **Combat & Boss Cash Bounties:**
-  * Killing hostile mobs awards **`$100`** automatically.
-  * Defeating any **More Bosses v2.1** boss awards **`$2,500`** and broadcasts your victory.
-* **Hardcore Death Rules:**
-  * `keepinventory` is **OFF**, ground drops despawn after **30 seconds**, and dying deducts **10%** of your `UMoney` balance (transferred to your killer in PvP).
+## 4. One-Handed Compass Menu (`RPG Hub`)
+Right-click / tap with a **Compass** (given automatically on join and respawn):
+
+1. **Locator Bar & Map Pins:**
+   * Pin an active biome boss to your Sidebar Locator
+   * Locate & pin the nearest structure (`$250` — Ancient City, Trial Chambers, Stronghold, Nether Fortress, Bastion, Pillager Outpost, Village, Ocean Monument, End City)
+   * Drop a custom map waypoint pin at your current location
+   * Set a shared Clan Rally Pin for all clanmates
+   * Toggle friend icons on your Sidebar Locator (`ON / OFF`) or toggle the entire Sidebar Locator (`ON / OFF`)
+2. **Friends, Clans & Privacy:**
+   * **One-Tap Friend Teleports:** Every online friend appears as a direct **`TP to <Friend>`** or **`Bring <Friend> Here`** button (with `Accept / Deny` confirmation popups).
+   * **Custom Clans (`$100,000` to Found):** Create a clan with any **2–16 character name** and **8 custom tag colors** (`Aqua`, `Gold`, `Red`, `Green`, `Light Purple`, `Blue`, `Yellow`, `White`), shared **Clan Base**, **Clan Bank**, **Clan Friendly-Fire Toggle**, and popup invites.
+   * **Privacy, PvP & Stealth Settings:**
+     * **PvP Combat Mode (`ON` / `OFF Peaceful`):** Opt out of PvP combat completely (30s anti-combat-log cooldown).
+     * **Hide Me on Locator Bar (`ON Stealth` / `OFF Visible`):** Hide yourself from everyone else's Sidebar Locator.
+     * **Overhead Role/Clan/Bal (`Always Show` / `When Looked At` / `Always Hidden`):** Control when others see your stacked overhead tag (`[👑Owner]` -> `Name` -> `[Clan]` -> ` Balance`).
+     * **Bottom Balance HUD (`ON / OFF`)**, **TP Requests (`Everyone` / `Friends & Clan` / `Off`)**, and **Friend/Clan Invites (`ON / OFF`)**.
+3. **TP to Home Shop NPC & Open Buy/Sell Shop (`/us`):** Instant teleport or direct shop access.
+4. **RPG Stat Upgrades (6 Stats, Up to Lv. 5 Each):**
+   * **+2 Max Hearts** (`$2,000` / lv — up to +10 extra hearts)
+   * **+Attack Power (Strength)** (`$3,500` / lv — up to Lv. 5)
+   * **+Armor Toughness (Resistance)** (`$4,000` / lv — up to Lv. 5)
+   * **+Swiftness Speed** (`$2,500` / lv — up to Lv. 5)
+   * **+Mining Haste** (`$2,500` / lv — up to Lv. 5)
+   * **+Regen Aura** (`$4,500` / lv — up to Lv. 5)
+5. **Mystery Loot Crates:** Roll **Adventurer Crates (`$2,000`)** or **Mythic Boss Crates (`$10,000`)** for Diamonds, Netherite, Totems, Enchanted Golden Apples, Boss Summoners, or `$25,000` cash jackpots.
+6. **Bounties & Leaderboard:** View top monster/boss slayers and place `$2,500` or `$10,000` bounties on players.
+7. **Claim Daily Reward:** Collect `$1,500` + `3 XP Levels` every 24 hours (`+$250/day` streak bonus up to 7 days).
+8. **Emergency Heal & Food (`$750`):** Instant full health, `Regeneration II`, and full saturation.
+9. **TP to Last Death (`$500`):** Teleport straight back to your death coordinates to recover items before the 30s drop despawn timer expires.
+10. **Buy +5 XP (`$1,000`) & Personal Home (`TP to My Home` / `Set My Home Here`).**
 
 ---
 
-## 5. Friends, Custom Clans & Privacy System
-* **Friend Teleport System (Accept / Deny Popups):**
-  * **TP to a Friend:** Sends an `Accept / Deny` popup to your friend; teleports you to them on accept.
-  * **Bring a Friend Here:** Sends an `Accept / Deny` invite popup to bring your friend to your location.
-* **Custom Clans (`$100,000` to Found):**
-  * Type any **custom clan name** (2–16 characters) and choose from **8 custom tag colors** (`Aqua`, `Gold`, `Red`, `Green`, `Light Purple`, `Blue`, `Yellow`, `White`).
-  * **Clan Perks:** Shared **Clan Base** teleport, **Clan Bank** deposits (`$5,000`), **Clan Friendly-Fire Protection** (prevents accidental PvP between clanmates), and one-tap **Clan Invite Popups**.
-* **Overhead Nametag Stack & Privacy Settings:**
-  * **Stacked Layout:**
-    ```text
-    [👑Owner]
-    BitHealer599635
-    [Clan Name]
-     5,340
-    ```
-  * **3 Visibility Modes:** Switch between **`Always Show`**, **`When Looked At`** (reveals when another player looks at you within 14 blocks), and **`Always Hidden`**.
-  * **Personal Hotbar Balance HUD:** Displays your live `` balance right above your hotbar so you can always see your cash without opening a menu.
-
----
-
-## 6. Owner & Admin Controls (`BitHealer599635`)
-* **Permanent Operator & `[👑Owner]` Role:** Pre-registered via XUID (`2535430875181596`) with a yellow `[👑Owner]` badge that can be toggled to **Animated Rainbow** inside `[Admin] Control Panel`.
-* **`[Admin] Control Panel` (Compass Menu):**
-  * Move `Shop_Merchant` NPC here (automatically removes old NPCs so no duplicates spawn)
-  * Toggle Rainbow `[👑Owner]` Role
-  * Trigger 25% Flash Discount (10m) or +30% Price Hike (10m)
-  * Heal & Feed Everyone
-  * Give Self `+$10,000`
-  * Reroll New All-Biomes World
+## 5. Survival Protection, Dynamic Market & Admin Commands
+* **30-Second Post-Respawn Immortality Shield:** Newly respawned players receive **30 seconds of full damage immunity** (`[Shield: 30s]`) so they can recover safely and fight mobs while being blocked from attacking other players until the shield expires.
+* **Hardcore Drop & Death Rules:** `keepinventory` is **OFF**, dropped ground items despawn after **30 seconds**, and dying deducts **10%** of your `UMoney` balance (awarded to your killer + any active bounty in PvP).
+* **Live Dynamic Market & Boss Bounties:**
+  * Shop prices shift automatically every Minecraft day and during random flash events, with **4 random items** discounted by **50% OFF**.
+  * Killing hostile mobs awards **`$100`**; defeating any **More Bosses v2.1** boss awards **`$2,500`**.
+* **Owner / Admin Commands (Console & In-Game Chat):**
+  * `/announce <message>` (aliases: `/announcement`, `/alert`, `/speaker`, `/a`, `/s`) — Broadcasts a server-wide gold announcement.
+  * `/discount <percent> <minutes> [message]` — Triggers a live shop-wide discount immediately.
+  * `/hike <percent> <minutes> [message]` — Triggers a live shop-wide price hike immediately.
